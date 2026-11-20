@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentina Gómez Gallego - Portafolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --fondo: #EDE1F7;
+    --lila: #D8C2ED;
+    --morado: #76509B;
+    --morado-oscuro: #493267;
+    --blanco: #FFFFFF;
+    --texto: #443A50;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+/* ENCABEZADO */
+
+header {
+    background-color: var(--morado-oscuro);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #E9D8FA;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #D8C2ED;
+}
+
+/* BOTÓN DESCARGAR PDF */
+
+.boton-pdf {
+    background-color: #E9D8FA;
+    color: #493267;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 17px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.boton-pdf:hover {
+    background-color: white;
+    transform: translateY(-2px);
+}
+
+/* PRESENTACIÓN */
+
+.hero {
+    min-height: 520px;
+    background: linear-gradient(120deg, #493267, #8061A7);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.etiqueta {
+    color: #E9D8FA;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 55px);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #E9D8FA;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #F4ECFA;
+    margin-bottom: 25px;
+}
+
+.boton {
+    display: inline-block;
+    background: #E9D8FA;
+    color: #493267;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 10%;
+    background-color: var(--fondo);
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo h2 {
+    color: var(--morado-oscuro);
+    font-size: 32px;
+}
+
+.titulo div {
+    width: 60px;
+    height: 4px;
+    background: var(--morado);
+    margin: 12px auto;
+}
+
+/* SOBRE MÍ */
+
+.sobre-mi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.descripcion,
+.perfil-card {
+    background-color: var(--blanco);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(73,50,103,0.10);
+}
+
+.descripcion h3,
+.perfil-card h3 {
+    color: var(--morado-oscuro);
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.descripcion p {
+    text-align: justify;
+    color: var(--texto);
+}
+
+.perfil-card p {
+    padding: 10px 0;
+    border-bottom: 1px solid #EDE1F7;
+}
+
+/* EXPERIENCIA */
+
+.experiencia-card,
+.educacion-card {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    border-left: 5px solid var(--morado);
+    box-shadow: 0 5px 20px rgba(73,50,103,0.10);
+}
+
+.experiencia-card h3,
+.educacion-card h3 {
+    color: var(--morado-oscuro);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.experiencia-card p,
+.educacion-card p {
+    margin-bottom: 12px;
+}
+
+/* HABILIDADES */
+
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.habilidad {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(73,50,103,0.10);
+    transition: 0.3s;
+}
+
+.habilidad:hover {
+    transform: translateY(-5px);
+}
+
+.habilidad h3 {
+    color: var(--morado-oscuro);
+    margin-bottom: 10px;
+}
+
+/* CONTACTO */
+
+.contacto {
+    background-color: var(--morado-oscuro);
+    color: white;
+    text-align: center;
+}
+
+.contacto .titulo h2 {
+    color: white;
+}
+
+.contacto p {
+    margin: 12px 0;
+}
+
+.contacto a {
+    color: #E9D8FA;
+    text-decoration: none;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #30213F;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 900px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .sobre-mi {
+        grid-template-columns: 1fr;
+    }
+
+    .habilidades-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 7%;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+}
+
+/* CONFIGURACIÓN PARA PDF */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    html, body {
+        background: white !important;
+        color: #443A50;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    header {
+        display: none !important;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 45px 30px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    section {
+        padding: 30px 20px;
+        break-inside: auto;
+    }
+
+    .descripcion,
+    .perfil-card,
+    .experiencia-card,
+    .educacion-card,
+    .habilidad {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .habilidades-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .habilidad:hover {
+        transform: none;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    footer {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+    <div class="logo">VG.</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#educacion">Educación</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- BOTÓN DE DESCARGA PDF -->
+
+    <button class="boton-pdf" onclick="window.print()">
+        ↓ Descargar portafolio PDF
+    </button>
+
+</header>
+
+<!-- PRESENTACIÓN -->
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+
+        <span class="etiqueta">Portafolio profesional</span>
+
+        <h1>Hola, soy <span>Valentina Gómez</span></h1>
+
+        <p>
+            Estudiante de Administración Tecnológica del ITM,
+            con experiencia como asistente administrativa
+            y auxiliar de nómina.
+        </p>
+
+        <a href="#sobre-mi" class="boton">Conoce mi perfil</a>
+
+    </div>
+</section>
+
+<!-- SOBRE MÍ -->
+
+<section id="sobre-mi">
+
+    <div class="titulo">
+        <h2>Sobre mí</h2>
+        <div></div>
+    </div>
+
+    <div class="sobre-mi">
+
+        <div class="descripcion">
+            <h3>Mi perfil profesional</h3>
+
+            <p>
+                Estudiante de quinto semestre de la institucion
+                universitaria del itm, ciudadano global que cuenta
+                con formación integral, con cualidades éticas y de
+                autonomía para su desarrollo profesional, con
+                capacidad para planear, organizar, dirigir,
+                controlar y evaluar los procesos de gestión del
+                conocimiento, tecnología e innovación,
+                alineándolos con la estrategia para el logro de
+                los objetivos de las organizaciones en las que
+                interviene, lo cual le permite tomar decisiones
+                en contextos complejos, dinámicos e inciertos.
+            </p>
+        </div>
+
+        <div class="perfil-card">
+            <h3>Información profesional</h3>
+
+            <p><strong>Nombre:</strong> Valentina Gómez Gallego</p>
+            <p><strong>Profesión:</strong> Administradora Tecnológica en formación</p>
+            <p><strong>Institución:</strong> ITM</p>
+            <p><strong>Semestre:</strong> Quinto semestre</p>
+            <p><strong>Experiencia:</strong> Asistente administrativa y auxiliar de nómina</p>
+            <p><strong>Ubicación:</strong> Medellín, Colombia</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXPERIENCIA LABORAL -->
+
+<section id="experiencia">
+
+    <div class="titulo">
+        <h2>Experiencia laboral</h2>
+        <div></div>
+    </div>
+
+    <div class="experiencia-card">
+        <h3>Asistente administrativa y auxiliar de nómina</h3>
+
+        <p>
+            Experiencia en el ámbito administrativo y de gestión
+            de nómina, participando en procesos de apoyo a las
+            actividades organizacionales.
+        </p>
+
+        <p>
+            Mi experiencia laboral complementa mi formación
+            académica y fortalece mi interés por la administración,
+            la organización y la gestión empresarial.
+        </p>
+    </div>
+
+</section>
+
+<!-- EDUCACIÓN -->
+
+<section id="educacion">
+
+    <div class="titulo">
+        <h2>Formación académica</h2>
+        <div></div>
+    </div>
+
+    <div class="educacion-card">
+        <h3>Administración Tecnológica</h3>
+
+        <p><strong>Institución:</strong> Institución Universitaria ITM</p>
+        <p><strong>Estado:</strong> En formación</p>
+        <p><strong>Semestre:</strong> Quinto semestre</p>
+
+        <p>
+            Formación orientada a integrar conocimientos
+            administrativos y tecnológicos para contribuir
+            al desarrollo y gestión de las organizaciones.
+        </p>
+    </div>
+
+</section>
+
+<!-- HABILIDADES -->
+
+<section id="habilidades">
+
+    <div class="titulo">
+        <h2>Áreas de interés y habilidades</h2>
+        <div></div>
+    </div>
+
+    <div class="habilidades-grid">
+
+        <div class="habilidad">
+            <h3>Gestión administrativa</h3>
+            <p>Procesos y apoyo organizacional.</p>
+        </div>
+
+        <div class="habilidad">
+            <h3>Gestión de nómina</h3>
+            <p>Procesos administrativos relacionados con nómina.</p>
+        </div>
+
+        <div class="habilidad">
+            <h3>Administración tecnológica</h3>
+            <p>Integración de administración y tecnología.</p>
+        </div>
+
+        <div class="habilidad">
+            <h3>Gestión empresarial</h3>
+            <p>Interés por los procesos y funcionamiento de las empresas.</p>
+        </div>
+
+        <div class="habilidad">
+            <h3>Aprendizaje continuo</h3>
+            <p>Desarrollo y fortalecimiento de conocimientos.</p>
+        </div>
+
+        <div class="habilidad">
+            <h3>Transformación digital</h3>
+            <p>Interés en la tecnología aplicada a las organizaciones.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contacto" id="contacto">
+
+    <div class="titulo">
+        <h2>¡Conectemos!</h2>
+        <div></div>
+    </div>
+
+    <p>
+        Estoy abierta a nuevas oportunidades profesionales,
+        proyectos y experiencias de aprendizaje.
+    </p>
+
+    <p>
+        <strong>Correo electrónico:</strong>
+        <a href="mailto:valentinagomez1804@gmail.com">
+            valentinagomez1804@gmail.com
+        </a>
+    </p>
+
+    <p>
+        <strong>Teléfono:</strong>
+        <a href="tel:+573152605437">+57 315 260 5437</a>
+    </p>
+
+    <p>Medellín, Colombia</p>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+    <p>
+        © 2026 Valentina Gómez Gallego.
+        Portafolio profesional.
+    </p>
+</footer>
+
+</body>
+</html>
+
